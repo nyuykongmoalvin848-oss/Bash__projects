@@ -1,29 +1,30 @@
 #!/bin/bash
 
-read -P "enter first number" num1
-read -P "enter operator (+, -, *, /,)" op
-read -P "enter second number" num2
+read -p "enter first number: " num1
+read -p "enter operator (+, -, *, /,)" op
+read -p "enter second number: " num2
 
 case $op in 
-'+') result=$(($num1 + num2))
+'+') result=$(( $num1 + $num2 ))
   echo $result
   ;;
 
-  '-') result=$(($num1 - num2))
+'-') result=$(( $num1 - $num2 ))
   echo $result
   ;;
 
-  '*') result=$(($num1 * num2))
+'*') result=$(( $num1 * $num2 ))
   echo $result
   ;;
 
-  '/') result=$(($num1 == num2)) then
+'/') if result=$(( $num2 == 0 )); then
     echo "cant be performed"
-    else
-    result=$(($num1 / $num2))
-    echo $result
+    else 
+        result=$(( $num1 / $num2 ))
+        echo $result
+    fi
   ;;
 
-'*') echo "unknown operator"
+'') echo "unknown operator"
   ;;
-  esac
+esac
